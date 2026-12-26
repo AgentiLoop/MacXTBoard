@@ -3,14 +3,13 @@
 // interface chip, the board's glue around its serial controller and its DSP, and the facts
 // of the four CPU boards themselves (NeXTcube, NeXTstation).
 //
-// Eight modules stand alone. The other five use chips and host services of MacXT, which is not
-// public: they are part of the package only where a MacXT checkout lies beside this one, with
-// DSP56003 (https://github.com/AgentiLoop/DSP56003). See README.md.
+// Eight modules stand alone. The other five use sibling MacXTChips, MacXTHost and
+// DSP56003 checkouts. Host availability enables those modules. See README.md.
 import Foundation
 import PackageDescription
 
-let macXT = "../MacXT/Packages/"
-let besideMacXT = FileManager.default.fileExists(atPath: Context.packageDirectory + "/" + macXT + "MacXTHost/Package.swift")
+let macXTHost = "../MacXTHost"
+let besideMacXT = FileManager.default.fileExists(atPath: Context.packageDirectory + "/" + macXTHost + "/Package.swift")
 let needMacXT: Set<String> = ["NeXTOpticalController", "NeXTDMA", "NeXTKMS", "NeXTSerial", "NeXTDSP"]
 
 let package = Package(
@@ -33,7 +32,7 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../MacXTChips"),
-        .package(path: macXT + "MacXTHost"),
+        .package(path: macXTHost),
         .package(path: "../DSP56003")
     ],
     targets: [
