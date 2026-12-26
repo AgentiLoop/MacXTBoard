@@ -10,7 +10,7 @@ import Foundation
 import PackageDescription
 
 let macXT = "../MacXT/Packages/"
-let besideMacXT = FileManager.default.fileExists(atPath: Context.packageDirectory + "/" + macXT + "MacXTChips/Package.swift")
+let besideMacXT = FileManager.default.fileExists(atPath: Context.packageDirectory + "/" + macXT + "MacXTHost/Package.swift")
 let needMacXT: Set<String> = ["NeXTOpticalController", "NeXTDMA", "NeXTKMS", "NeXTSerial", "NeXTDSP"]
 
 let package = Package(
@@ -32,7 +32,7 @@ let package = Package(
         .library(name: "NeXTstation", targets: ["NeXTstation"])
     ],
     dependencies: [
-        .package(path: macXT + "MacXTChips"),
+        .package(path: "../MacXTChips"),
         .package(path: macXT + "MacXTHost"),
         .package(path: "../DSP56003")
     ],
