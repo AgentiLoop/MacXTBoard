@@ -18,7 +18,9 @@ swift test
 macOS 14 or later, Swift 6. Checked out alone, the package has the eight modules that need nothing else:
 NeXTADB, NeXTHardclock, NeXTPrinterInterface, NeXTTurboMemoryController, NeXTInterfaceChip, NeXTBoardFacts,
 NeXTcube and NeXTstation. NeXTOpticalController, NeXTDMA, NeXTKMS, NeXTSerial and NeXTDSP are here to read, but
-use chips and host services of MacXT, which is not public; they are built where `../MacXT` and `../DSP56003` exist.
+use the public sibling packages `../MacXTChips`, `../MacXTHost` and `../DSP56003`.
+The presence of `../MacXTHost/Package.swift` enables those modules; all three sibling
+checkouts are required to build them. No MacXT app checkout is required.
 
 ## Where the rules come from
 
@@ -46,7 +48,7 @@ to write the module from, and not the origin of the code: these are not clean-ro
 | `NeXTcube` | `NeXTcube/` | `CubeBoard`: the facts of the NeXTcube and NeXTcube Turbo (memory, video address, NextBus, SCR1, identity bytes…) and their 2-bit gray picture | `NeXTBoardFacts` | — |
 | `NeXTstation` | `NeXTstation/` | `StationBoard`: the facts of the NeXTstation Color and NeXTstation Turbo Color, where their colour registers answer, and their 12-bit colour picture | `NeXTBoardFacts` | — |
 
-Package dependencies: `MacXTChips` and `MacXTHost` (MacXT), `../DSP56003`.
+Package dependencies: `../MacXTChips`, `../MacXTHost`, `../DSP56003`.
 
 Used by MacXT's machine (MacXTMachine), which uses every module, and its app (MacXTCore), which uses NeXTOpticalController.
 
