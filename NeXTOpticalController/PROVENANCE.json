@@ -1,0 +1,17 @@
+{
+  "Sources/NeXTOpticalController/Optical.swift": {
+    "kind": "re-derived December 2026 from guest traffic and the ROM's block test (CLEANROOM_SPEC.md, Part 4); replaces the source adapted from Sources/MacXT/Optical.swift"
+  },
+  "Tests/NeXTOpticalControllerTests/OpticalTests.swift": {
+    "kind": "new tests: the ROM's block test replayed"
+  },
+  "Sources/NeXTOpticalController/OpticalDrive.swift": {
+    "kind": "new December 2026, from CLEANROOM_SPEC.md 3.5 and 3.6; the meaning of the orders and registers is from the ROM's and the kernel's code (4.4)"
+  },
+  "Sources/NeXTOpticalController/DiskPass.swift": {
+    "kind": "new December 2026, from CLEANROOM_SPEC.md 3.5 and 3.6; the meaning of the orders and registers is from the ROM's and the kernel's code (4.4)"
+  },
+  "Tests/NeXTOpticalControllerTests/OpticalDriveTests.swift": {
+    "kind": "new tests"
+  }
+}
