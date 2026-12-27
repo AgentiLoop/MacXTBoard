@@ -3,14 +3,8 @@
 // interface chip, the board's glue around its serial controller and its DSP, and the facts
 // of the four CPU boards themselves (NeXTcube, NeXTstation).
 //
-// Eight modules stand alone. The other five use sibling MacXTChips, MacXTHost and
-// DSP56003 checkouts. Host availability enables those modules. See README.md.
-import Foundation
+// Dependencies resolve from the public MacXTChips, MacXTHost and DSP56003 packages.
 import PackageDescription
-
-let macXTHost = "../MacXTHost"
-let besideMacXT = FileManager.default.fileExists(atPath: Context.packageDirectory + "/" + macXTHost + "/Package.swift")
-let needMacXT: Set<String> = ["NeXTOpticalController", "NeXTDMA", "NeXTKMS", "NeXTSerial", "NeXTDSP"]
 
 let package = Package(
     name: "MacXTBoard",
@@ -31,9 +25,9 @@ let package = Package(
         .library(name: "NeXTstation", targets: ["NeXTstation"])
     ],
     dependencies: [
-        .package(path: "../MacXTChips"),
-        .package(path: macXTHost),
-        .package(path: "../DSP56003")
+        .package(url: "https://github.com/AgentiLoop/MacXTChips.git", revision: "fbeb829d8a9b5fd1697080293f1785f07a25deb6"),
+        .package(url: "https://github.com/AgentiLoop/MacXTHost.git", revision: "f95149a862475b8bea1664fb6bafc3e6b42b4b70"),
+        .package(url: "https://github.com/AgentiLoop/DSP56003.git", revision: "03ec217b54455dfe9a82840753eb9f1c940813f1")
     ],
     targets: [
         .target(name: "NeXTOpticalController", dependencies: [.product(name: "EmulatorMedia", package: "MacXTHost"), .product(name: "OpticalECC", package: "MacXTChips")], path: "NeXTOpticalController/Sources/NeXTOpticalController"),
@@ -65,8 +59,3 @@ let package = Package(
     ]
 )
 
-if !besideMacXT {
-    package.dependencies = []
-    package.products.removeAll { needMacXT.contains($0.name) }
-    package.targets.removeAll { needMacXT.contains($0.name) || needMacXT.contains(String($0.name.dropLast("Tests".count))) }
-}
