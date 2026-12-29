@@ -1,12 +1,24 @@
 # MacXTBoard
 
+## License and attribution
+
+**MacXT is based on Previous NeXT Emulator.** This package is part of the
+MacXT project and is distributed under **GPL-2.0-or-later**; see [LICENSE](LICENSE).
+Previous is by Andreas Grabher, Simon Schubiger, Gilles Fétis and its contributors.
+See [Previous](https://previous.nextcommunity.net/) and its
+[source](https://sourceforge.net/projects/previous/).
+
+The separate M68K package retains its existing MIT license and is not relicensed.
+Existing third-party copyright and license notices remain applicable.
+No NeXT ROM or operating-system license is granted by this project.
+
 NeXT's own board logic: DMA, KMS, ADB, timers, printer, TMC, the NextBus interface chip, the
 board's glue around its serial controller and its DSP, and the facts of the four CPU boards
 themselves (`NeXTcube`, `NeXTstation`).
 
 The board side of [MacXT](https://macxt.xcf.ai), a NeXT computer for the Mac. It works beside three
 processor packages: [M68K](https://github.com/AgentiLoop/M68K), [DSP56003](https://github.com/AgentiLoop/DSP56003)
-and [i860Xp](https://github.com/AgentiLoop/i860Xp). MIT licence. No ROM or system software of NeXT's is included.
+and [i860Xp](https://github.com/AgentiLoop/i860Xp). GPL-2.0-or-later licence. No ROM or system software of NeXT's is included.
 
 ## Building
 

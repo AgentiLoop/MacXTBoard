@@ -25,9 +25,9 @@ let package = Package(
         .library(name: "NeXTstation", targets: ["NeXTstation"])
     ],
     dependencies: [
-        .package(url: "https://github.com/AgentiLoop/MacXTChips.git", revision: "fbeb829d8a9b5fd1697080293f1785f07a25deb6"),
-        .package(url: "https://github.com/AgentiLoop/MacXTHost.git", revision: "f95149a862475b8bea1664fb6bafc3e6b42b4b70"),
-        .package(url: "https://github.com/AgentiLoop/DSP56003.git", revision: "03ec217b54455dfe9a82840753eb9f1c940813f1")
+        .package(url: "https://github.com/AgentiLoop/MacXTChips.git", revision: "9f67dbe979aed545b72bc3b1c4bc6112a1505b03"),
+        .package(url: "https://github.com/AgentiLoop/MacXTHost.git", revision: "aee4784fbf0fb442227c51620e9cae426d3909d9"),
+        .package(url: "https://github.com/AgentiLoop/DSP56003.git", revision: "e776890731a879db1e28f320094aa3ab4d2de7e0")
     ],
     targets: [
         .target(name: "NeXTOpticalController", dependencies: [.product(name: "EmulatorMedia", package: "MacXTHost"), .product(name: "OpticalECC", package: "MacXTChips")], path: "NeXTOpticalController/Sources/NeXTOpticalController"),

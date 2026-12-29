@@ -1,0 +1,30 @@
+{
+  "originHash" : "386d251810ce113ab53f589dda18cf370f77ef356861f7708511cfbfbd6a4c9e",
+  "pins" : [
+    {
+      "identity" : "dsp56003",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/AgentiLoop/DSP56003.git",
+      "state" : {
+        "revision" : "e776890731a879db1e28f320094aa3ab4d2de7e0"
+      }
+    },
+    {
+      "identity" : "macxtchips",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/AgentiLoop/MacXTChips.git",
+      "state" : {
+        "revision" : "9f67dbe979aed545b72bc3b1c4bc6112a1505b03"
+      }
+    },
+    {
+      "identity" : "macxthost",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/AgentiLoop/MacXTHost.git",
+      "state" : {
+        "revision" : "aee4784fbf0fb442227c51620e9cae426d3909d9"
+      }
+    }
+  ],
+  "version" : 3
+}
