@@ -58,10 +58,17 @@ public struct Hardclock {
         }
     }
 
+    /// The microseconds a counter that starts at `startingCount` runs for: 0 is a whole turn of
+    /// its sixteen bits.
+    private static func microsecondsToRunOut(from startingCount: UInt16) -> UInt64 {
+        startingCount == 0 ? 0x1_0000 : UInt64(startingCount)
+    }
+
     private func counter(at now: UInt64) -> UInt16 {
         guard enabled else { return count }
         let passed = now &- since
-        return passed < UInt64(count) ? count - UInt16(passed) : 0
+        let microsecondsToRunOut = Self.microsecondsToRunOut(from: count)
+        return passed < microsecondsToRunOut ? UInt16(truncatingIfNeeded: microsecondsToRunOut - passed) : 0
     }
 
     public mutating func readByte(_ register: Int, now: UInt64, interrupts: inout UInt32) -> UInt8 {
@@ -82,12 +89,12 @@ public struct Hardclock {
         case 1: latch = latch & 0xFF00 | UInt16(value)
         default:
             // With "update" the counter takes what the count bytes hold; with "enable" it
-            // counts. A counter that stands at 0 has nothing to count.
+            // counts.
             let standing = counter(at: now)
             enabled = value & Control.enable != 0
             count = value & Control.update != 0 ? latch : standing
             since = now
-            deadline = enabled && count != 0 ? now + UInt64(count) : nil
+            deadline = enabled ? now + Self.microsecondsToRunOut(from: count) : nil
         }
     }
 
@@ -97,9 +104,9 @@ public struct Hardclock {
         guard let zero = deadline, now >= zero else { return }
         interrupts |= Self.interrupt
         count = latch
-        // Whole periods are caught up at once. A count of zero stops the timer; it is not
-        // taken for 65536.
-        since = latch != 0 ? now - (now - zero) % UInt64(latch) : zero
-        deadline = latch != 0 ? since + UInt64(latch) : nil
+        // Whole periods are caught up at once.
+        let period = Self.microsecondsToRunOut(from: latch)
+        since = now - (now - zero) % period
+        deadline = since + period
     }
 }

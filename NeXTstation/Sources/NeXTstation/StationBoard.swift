@@ -31,7 +31,7 @@ public enum StationBoard {
         videoAddress: 0x0C00_0000, standardRowPixels: 1120, blendsWrites: false,
         hasNextBusSlots: false, chipInBoardSpace: false,
         // SCR2 bit 12 is the ROM's "vmode"; this board's ROM and kernels need it set.
-        systemControl1: 0x0000_4000, scr2Reset: 0x0000_1000, kmsRevision: 1, retraceSource: .memoryController)
+        systemControl1: 0x0000_4000, scr2Reset: 0x0000_1000, kmsRevision: 0, retraceSource: .memoryController)
 
     public static func facts(turbo: Bool) -> BoardFacts { turbo ? turboColorBoard : colorBoard }
 

@@ -97,7 +97,7 @@ public struct KMS {
     private var line: Line = []
     private var command: UInt8 = 0
     private var received = MonitorWord()
-    private var pollList = PollList.cleared
+    private var pollList = PollList.nobody
     private var converter = Converter()
     private var soundBox = SoundBox()
     private var codec = CodecClock()
@@ -109,15 +109,17 @@ public struct KMS {
     public var soundOutActive: Bool { converter.isRunning }
     public var soundOutQuietMicroseconds: Int { max(1, converter.wait) }
 
-    /// The state after a reset of the machine. The sound box keeps its settings.
+    /// The state after a reset of the machine: nobody is asked for data, and the sound box is at
+    /// full volume with nothing switched in.
     public mutating func reset() {
         sound = []
         input = []
         line = []
         command = 0
         received = MonitorWord()
-        pollList = .cleared
+        pollList = .nobody
         converter.stop()
+        soundBox = SoundBox()
         stopRecording()
     }
 
@@ -185,7 +187,7 @@ public struct KMS {
         case let .setPins(pins): soundBox.setPins(pins)
         case let .attenuate(byte): soundBox.attenuate(byte)
         case let .playFrame(frame):
-            if soundOutActive { play(withUnsafeBytes(of: frame.bigEndian) { Array($0) }) }
+            hand([Int16(truncatingIfNeeded: frame >> 16), Int16(truncatingIfNeeded: frame)])
         case let .startSound(repetition):
             if !soundOutActive { soundBox.settle() }
             converter.start(repetition)
@@ -277,14 +279,14 @@ public struct KMS {
             return converter.retry()
         }
         converter.playFor(frames: range.count / 4)
-        if sink != nil { play(dma.soundBytes(in: range, ram: ram)) }
+        if sink != nil { hand(converter.samples(of: dma.soundBytes(in: range, ram: ram))) }
     }
 
-    /// Frames through the converter and the sound box to the host.
-    private mutating func play(_ bytes: [UInt8]) {
+    /// Samples through the sound box to the host.
+    private mutating func hand(_ samples: [Int16]) {
         guard let sink else { return }
-        var samples = converter.samples(of: bytes)
-        soundBox.shape(&samples)
-        sink.append(samples)
+        var shapedSamples = samples
+        soundBox.shape(&shapedSamples)
+        sink.append(shapedSamples)
     }
 }

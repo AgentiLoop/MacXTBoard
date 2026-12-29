@@ -29,7 +29,7 @@ public enum CubeBoard {
         hasNextBusSlots: true, chipInBoardSpace: false,
         // 4 where the other boards have their type: the ROM then reads the memory
         // controller's register instead.
-        systemControl1: 0x0000_4000, scr2Reset: 0, kmsRevision: 1, retraceSource: .memoryController)
+        systemControl1: 0x0000_4000, scr2Reset: 0, kmsRevision: 0, retraceSource: .memoryController)
 
     public static func facts(turbo: Bool) -> BoardFacts { turbo ? turboBoard : plainBoard }
 

@@ -69,7 +69,7 @@ Notation: `$` = hexadecimal. "Standard screen" = 1120 × 832.
 | `chipInBoardSpace` | true | false | The interface chip's control and ID registers at $02020000. On the Turbo those addresses are bus errors; the slot registers at $F0FFFFE8 answer on both. |
 | `systemControl1` | $00002002 | $00004000 | Read at $0200C000. Not **[compat]**: 3.5. |
 | `scr2Reset` | $00000000 | $00000000 | Not **[compat]**: 3.5. |
-| `kmsRevision` | 0 | 1 | |
+| `kmsRevision` | 0 | 0 | MacXT's own choice (NeXTKMS specification, 4.6) |
 | `retraceSource` | `videoDMA` | `memoryController` | |
 
 ### 3.2 What stays in the machine

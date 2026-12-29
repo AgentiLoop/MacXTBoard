@@ -22,7 +22,7 @@ import NeXTcube
     #expect(!turbo.blendsWrites && turbo.hasNextBusSlots && !turbo.chipInBoardSpace)
     // 4 in the type's place sends the ROM to the memory controller's register.
     #expect(turbo.systemControl1 == 0x0000_4000 && turbo.scr2Reset == 0)
-    #expect(turbo.kmsRevision == 1)
+    #expect(turbo.kmsRevision == 0)
     #expect(turbo.retraceSource == .memoryController)
     #expect(turbo != CubeBoard.facts(turbo: false))
 }

@@ -65,14 +65,16 @@ struct MonitorWord: Equatable {
 /// The addresses the monitor asks for data. The guest names one in each of a word's upper seven
 /// nibbles, $F for none; the last nibble is not an address.
 struct PollList {
-    private var asked: UInt16
+    private var asked: UInt16 = 0
+
+    private init() {}
 
     init(_ word: UInt32) {
         asked = stride(from: 4, through: 28, by: 4).reduce(0) { $0 | 1 << (word >> UInt32($1) & 15) }
     }
 
-    /// As after a reset: a word of zeros, which asks the keyboard seven times.
-    static let cleared = PollList(0)
+    /// As after a reset, until the guest sends a list.
+    static let nobody = PollList()
 
     func asks(_ address: Int) -> Bool { asked >> address & 1 != 0 }
 }

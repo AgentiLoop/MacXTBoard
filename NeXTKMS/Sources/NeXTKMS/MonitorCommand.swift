@@ -12,7 +12,7 @@ enum MonitorCommand {
     case setPins(UInt8)
     case attenuate(UInt8)
     /// One frame past the DMA channel: how the software primes a converter that reports an
-    /// underrun before its channel has moved.
+    /// underrun before its channel has moved. It is heard once, whether sound out runs or not.
     case playFrame(UInt32)
     case startSound(Repetition)
     case stopSound

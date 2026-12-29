@@ -73,8 +73,7 @@ private struct MutedRig {
             #expect(muted.play(seed) == reference.play(seed))
             try muted.control(muted: true, deemphasis: deemphasis)
             try muted.send(0xC7, 0x7FFF_8000)
-            let copies = mode & 0x10 != 0 ? 2 : 1
-            #expect(muted.sink.take(frames: 8) == [Int16](repeating: 0, count: 2 * copies))
+            #expect(muted.sink.take(frames: 8) == [0, 0])
         }
     }
 }

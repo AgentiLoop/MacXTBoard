@@ -143,6 +143,41 @@ func mouseDeltaBoundariesPreserveButtons(delta: (Int, UInt32), releasedButtons: 
     #expect(rig.chip.keyboardWordsReadByGuest == 0)
 }
 
+// After a reset no device is asked until the guest sends a list.
+@Test func aResetAsksNobody() throws {
+    var rig = try Rig()
+    for _ in 0..<2 {
+        try rig.chip.key(0x4A, down: true, interrupts: &rig.interrupts)
+        rig.chip.mouse(dx: 1, dy: 1, left: false, right: false, interrupts: &rig.interrupts)
+        #expect(rig.read(1) == 0 && rig.interrupts == 0)
+        try rig.send(0xC6, 0x01FF_FFF1)
+        try rig.chip.key(0x4A, down: true, interrupts: &rig.interrupts)
+        #expect(rig.word() == 0x1000_804A)
+        rig.chip.reset()
+        try rig.write(2, 2)
+    }
+}
+
+// A frame handed over directly is heard once: with sound out at rest and in each of its modes.
+@Test(arguments: [UInt8(0x07), 0x0F, 0x1F, 0x3F])
+func aFrameHandedOverIsHeardOnce(command: UInt8) throws {
+    var rig = try Rig()
+    try rig.send(command, 0)
+    try rig.send(0xC7, 0x1234_F000)
+    #expect(rig.sink.take(frames: 4) == [0x1234, -4096])
+}
+
+// A reset puts the sound box back: full volume, the speaker on, the filter out.
+@Test func aResetRestoresTheSoundBox() throws {
+    var rig = try Rig()
+    try rig.send(0xC2, 0xC5 << 24)
+    try rig.send(0xC4, 0x1800_0000)
+    #expect(try rig.frame(1000, -1000) == [0, 0])
+    rig.chip.reset()
+    try rig.write(2, 2)
+    #expect(try rig.frame(1000, -1000) == [1000, -1000])
+}
+
 // The ROM writes its list before every look ($01FFFFF6) and clears an overrun with a 1 in
 // bit 5; a device that is not on the list is not heard.
 @Test func thePollListAndTheOverrun() throws {
@@ -170,6 +205,7 @@ func mouseDeltaBoundariesPreserveButtons(delta: (Int, UInt32), releasedButtons: 
 // clears the NMI with a 1 in bit 4.
 @Test func theInterruptKeys() throws {
     var rig = try Rig()
+    try rig.send(0xC6, 0x01FF_FFF1)
     for held: UInt8 in [0x18, 0x10] {
         try rig.chip.key(0x26, modifiers: held, down: true, interrupts: &rig.interrupts)
         #expect(rig.interrupts == KMS.nmiIRQ | KMS.keyMouseIRQ)

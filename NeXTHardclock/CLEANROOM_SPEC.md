@@ -79,9 +79,10 @@ touched].
 - When the counter reaches 0 the interrupt is raised, the counter takes the count bytes'
   value again and goes on [kernel: after `$C0` it writes `$FFFF` to the count bytes "for the
   turn after"; measured: left alone the interrupt comes again 65535 microseconds later].
-- A counter that stands at 0 when it is enabled, or that takes 0 at a turn, counts nothing
-  and raises nothing [assumed: the ROM never enables a count of 0 for longer than two
-  instructions and the kernel never writes less than 500].
+- A counter that stands at 0 when it is enabled, or that takes 0 at a turn, counts a whole
+  turn of its sixteen bits, 65536 microseconds [MacXT's own rule, assumed: no source gives one;
+  the ROM never enables a count of 0 for longer than two instructions and the kernel never
+  writes less than 500].
 - The interrupt, once raised, stays until the control byte is read. A write of the control
   byte does not take it back [assumed; 4.2].
 
@@ -140,7 +141,7 @@ which sets the timer anew while an interrupt stands more often.
 
 ### 4.4 Assumed
 
-- A count of 0 (3.2).
+- That a count of 0 is 65536 microseconds (3.2). Until 26 December 2026 it counted nothing.
 - That a write of the control byte leaves a standing interrupt alone (3.2).
 - What a running counter reads: its count at that microsecond. Nothing reads it then.
 - Bit 6 of the control byte reads 0.

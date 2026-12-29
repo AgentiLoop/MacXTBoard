@@ -22,7 +22,7 @@ import NeXTstation
     #expect(!turbo.blendsWrites && !turbo.hasNextBusSlots && !turbo.chipInBoardSpace)
     // The same SCR1 as the turbo cube; SCR2 starts with "vmode" (bit 12) set.
     #expect(turbo.systemControl1 == 0x0000_4000 && turbo.scr2Reset == 0x0000_1000)
-    #expect(turbo.kmsRevision == 1)
+    #expect(turbo.kmsRevision == 0)
     #expect(turbo.retraceSource == .memoryController)
     #expect(turbo != StationBoard.facts(turbo: false))
 }

@@ -120,8 +120,9 @@ wait out before they write a command; the line here is never busy [MacXT].
 The overrun interrupt is set with the underrun bit and released when bits 5 and 1 of byte 0
 are both clear. The NMI is set with bit 4 of byte 1 and released when it is cleared.
 
-`reset()` (the machine's reset) clears the registers, the word received, the list of 3.3 and
-stops sound out. The sound box keeps its settings.
+`reset()` (the machine's reset) clears the registers, the word received and the list of 3.3,
+stops sound out, and puts the sound box back to full volume with the speaker on and the filter
+out [MacXT's own rule, assumed; the kernel sets the volume when it starts].
 
 ### 3.2 Commands
 
@@ -134,7 +135,7 @@ byte; with the bit clear it is dropped [assumed; the ROM and the kernel set the 
 | `$C5` | a word for one device | `$EF000000`: the address for the keyboard. Top byte `$00`: the keyboard's lights in bits 17 and 16 [kernel `AlphaLockFeedback`: `$00030000` and 0]. Both are answered with the word `$50000000`, "nothing answered" (3.4). `$F0000000`: the monitor's revision is asked; the answer is `revision` in bits 23–16 [kernel: at startup, on a board that is not `dma_chip` 313, `km_send($C5, $F0000000)` and `mon_rev` := the byte] |
 | `$C4` | the output pins in bits 31–24 | 3.6 |
 | `$C2` | an attenuator byte in bits 31–24 | 3.6 |
-| `$C7` | one frame of sound | played if sound out is on [ROM `$01004142` and driver `$36C2`: sent to prime a converter that reports an underrun before its DMA channel has moved] |
+| `$C7` | one frame of sound | played once, whether sound out runs or not and whatever its mode [MacXT's own rule, assumed; ROM `$01004142` and driver `$36C2`: sent to prime a converter that reports an underrun before its DMA channel has moved] |
 | `$07` + flags | — | sound out, 3.5: bit 3 on, bit 4 each frame twice, bit 5 a zero frame for the second [driver: 7 with its mode byte shifted left by 3; bit 0 on, bit 1 for 22 kHz, bit 2 zero fill] |
 | `$03` + flags | — | sound in, 3.7: with bit 3 on, without it off [driver: `$0B` and `$03`]; the other flags change nothing |
 | `$00` | — | nothing [kernel `km_reset` sends it after its word; the long `mon_reset` writes sets it] |
@@ -149,8 +150,9 @@ The keyboard answers at address 0 and the mouse at address 1 [kernel `evinit`: t
 ROM `$0100A374`: address 1 is passed over]. The list of command `$C6` holds an address in each
 of its upper seven nibbles, `$F` for none; the last nibble is not an address [measured: the ROM
 sends `$01FFFFF6`, the kernel `$01FFFFF1`]. A device's words arrive only while the line is on
-and its address is in the list. The list a reset leaves is a word of zeros, which asks for the
-keyboard and not the mouse.
+and its address is in the list. After a reset nobody is asked
+until the guest sends a list [MacXT's own rule, assumed; both ROMs and the kernel send one while
+they set up the keyboard].
 
 - A key: `$10000000` (the keyboard's words [NetBSD: `mon_data >> 28` is 1]) + `$8000` (valid) +
   the modifier keys held in bits 14–8 + `$80` if the key went up + the key's code in bits 6–0
@@ -383,9 +385,15 @@ same picture pixel for pixel and the same counts in every one.
 - The answer to the address and to the lights (3.4).
 - That a command is dropped while the line is off (3.2).
 - 2 dB for each of the attenuator's steps, and the filter's time constants (3.6).
-- The value of the revision a turbo board's monitor gives: 1 (`BoardFacts.kmsRevision`); the
-  kernel sets the volume by it, asking whether it is 0, and passes it on to programs
-  (`_evsioctl`, `$0407E5E2`).
+- The value of the revision a turbo board's monitor gives: 0, as on the other boards
+  (`BoardFacts.kmsRevision`); the kernel then sets the volume through the pins, and passes the
+  value on to programs (`_evsioctl`, `$0407E5E2`). A revision that is not 0 makes it use `$C2`.
+- What a reset leaves: nobody asked, full volume (3.1, 3.3).
+- That the frame of `$C7` is heard once, whether sound out runs or not (3.2).
+
+These last three and the revision are MacXT's own rules since 26 December 2026. Before, the
+revision was 1, a reset left the keyboard asked for and the volume as it was, and the frame was
+heard only while sound out ran, repeated as its mode said. The runs of Part 4 were made with those.
 
 ## Part 5 — Tests
 

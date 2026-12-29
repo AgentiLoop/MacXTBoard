@@ -201,21 +201,25 @@ func batchedAdvanceMatchesMicrosecondSteps(reload: UInt16, elapsed: Int) {
     #expect(!rig.pending && rig.count == 0)
 }
 
-// A counter at 0 has nothing to count: enabled so, it raises nothing.
-@Test func aCountOfZeroRaisesNothing() {
+// A count of 0 is a whole turn of the sixteen bits, with "update" or without it.
+@Test(arguments: [UInt8(0x80), 0xC0])
+func aCountOfZeroIsAWholeTurn(control: UInt8) {
     var rig = Rig()
-    rig.write(4, 0x80)
-    rig.pass(70_000)
-    #expect(!rig.pending && rig.timer.deadline == nil)
-    rig.write(4, 0xC0)
-    rig.pass(70_000)
-    #expect(!rig.pending)
-    // One turn, and 0 in the count bytes for the turn after: one interrupt.
+    rig.write(4, control)
+    #expect(rig.timer.deadline == rig.now + 65_536 && rig.count == 0)
+    rig.pass(1)
+    #expect(rig.count == 0xFFFF)
+    rig.pass(65_534)
+    #expect(!rig.pending && rig.count == 1)
+    rig.pass(1)
+    #expect(rig.pending && rig.timer.deadline == rig.now + 65_536)
+    _ = rig.read(4)
+    // One turn of 10, and 0 in the count bytes for the turn after.
     rig.write(1, 10)
     rig.write(4, 0xC0)
     rig.write(1, 0)
     rig.pass(10)
-    #expect(rig.pending && rig.timer.deadline == nil)
+    #expect(rig.pending && rig.timer.deadline == rig.now + 65_536)
     rig.timer.reset()
     #expect(rig.timer.deadline == nil)
     #expect(rig.count == 0)

@@ -75,7 +75,7 @@ Notation: `$` = hexadecimal. "Standard screen" = 1120 × 832.
 | `chipInBoardSpace` | false | false | No NextBus interface chip. |
 | `systemControl1` | $00003002 | $00004000 | Read at $0200C000. Not **[compat]**: 3.5. |
 | `scr2Reset` | $00000000 | $00001000 | Not **[compat]**: 3.5. |
-| `kmsRevision` | 0 | 1 | |
+| `kmsRevision` | 0 | 0 | MacXT's own choice (NeXTKMS specification, 4.6) |
 | `retraceSource` | `colorVideo` | `memoryController` | |
 
 ### 3.2 The colour registers: `colorRegister(at: address, turbo:)`

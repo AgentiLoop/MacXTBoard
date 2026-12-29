@@ -66,7 +66,7 @@ import Testing
     let kernels = PollList(0x01FF_FFF1), nobody = PollList(0xFFFF_FFF1)
     #expect(kernels.asks(0) && kernels.asks(1) && !kernels.asks(2))
     #expect(!nobody.asks(0) && !nobody.asks(1))
-    #expect(PollList.cleared.asks(0) && !PollList.cleared.asks(1))
+    #expect((0..<16).allSatisfy { !PollList.nobody.asks($0) })
 }
 
 /// Of the 256 command bytes only those a guest sends are taken; the rest are refused by name.
