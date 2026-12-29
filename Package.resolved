@@ -1,5 +1,5 @@
 {
-  "originHash" : "386d251810ce113ab53f589dda18cf370f77ef356861f7708511cfbfbd6a4c9e",
+  "originHash" : "cb57be645f77cd7b2c165133ae307a866d15df40aeb907b40b5e8546676e3308",
   "pins" : [
     {
       "identity" : "dsp56003",
@@ -14,7 +14,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/AgentiLoop/MacXTChips.git",
       "state" : {
-        "revision" : "9f67dbe979aed545b72bc3b1c4bc6112a1505b03"
+        "revision" : "21099a9b45dc5a4ec9c67c86e97510945cb0aa22"
       }
     },
     {
