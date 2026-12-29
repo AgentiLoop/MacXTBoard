@@ -1,3 +1,11 @@
+// Origin credit: Previous NeXT Emulator (r1901, https://sourceforge.net/projects/previous/).
+// A comment in MacXT's first version (4f9cee8, Hardclock.swift:75) names Previous's own function
+// Hardclock_Interrupt_Handler (src/sysReg.c:623).
+// Previous's readme.previous.txt:588 names Andreas Grabher, Simon Schubiger and Gilles Fétis as
+// its authors; src/sysReg.c names no individual author, so this credit is to the project.
+// This records where the code began; it has been rewritten since. Evidence and limits: MacXT's
+// Documentation/PREVIOUS_SOURCE_ATTRIBUTION_2026-12-29.md. Notices and references below still apply.
+//
 // The system timer of a NeXT board: a 16-bit counter at $02016000 that counts microseconds
 // down to an interrupt.
 // No manual for it is held. Each rule is written from:

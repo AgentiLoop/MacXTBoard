@@ -1,3 +1,12 @@
+// Origin credit: Previous NeXT Emulator (r1901, https://sourceforge.net/projects/previous/).
+// Comments in MacXT's first version (4f9cee8, DMA.swift:158 and 557) name Previous's floppy_select
+// and DMA_Reset (src/dma.c:419, src/reset.c:69), and its Ethernet receive (DMA.swift:343-376) has the
+// steps of src/dma.c:825-877.
+// Previous's readme.previous.txt:588 names Andreas Grabher, Simon Schubiger and Gilles Fétis as
+// its authors; src/dma.c names no individual author, so this credit is to the project.
+// This records where the code began; it has been rewritten since. Evidence and limits: MacXT's
+// Documentation/PREVIOUS_SOURCE_ATTRIBUTION_2026-12-29.md. Notices and references below still apply.
+//
 // The DMA controller of NeXT's boards: twelve channels, each a control and status register and a
 // set of address registers, moving bytes between main memory and a device.
 //

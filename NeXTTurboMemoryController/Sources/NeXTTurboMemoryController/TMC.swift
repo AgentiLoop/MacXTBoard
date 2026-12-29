@@ -1,3 +1,11 @@
+// Origin credit: Previous NeXT Emulator (r1901, https://sourceforge.net/projects/previous/).
+// MacXT's first version (4f9cee8, TMC.swift:15-29) had the control value $0D17038F, the timing
+// values and the fixed identity bits $0FFF0F08 of src/tmc.c:498, 206-213 and 58.
+// Previous's readme.previous.txt:588 names Andreas Grabher, Simon Schubiger and Gilles Fétis as
+// its authors; src/tmc.c names no individual author, so this credit is to the project.
+// This records where the code began; it has been rewritten since. Evidence and limits: MacXT's
+// Documentation/PREVIOUS_SOURCE_ATTRIBUTION_2026-12-29.md. Notices and references below still apply.
+//
 // The turbo boards' memory controller, as NeXT's software uses it. No manual is held. From the
 // Rev 3.3 v74 ROM and NEXTSTEP 3.3's kernel (/sdmach, by its own symbols): the register at $20
 // raises and takes back the NMI (_adb_force_NMI sets bit 0, _nmi clears the long), the low twelve

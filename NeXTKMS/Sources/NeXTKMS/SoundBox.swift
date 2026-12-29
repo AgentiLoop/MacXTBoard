@@ -1,3 +1,11 @@
+// Origin credit: Previous NeXT Emulator (r1901, https://sourceforge.net/projects/previous/).
+// The volume interface in MacXT's first version (4f9cee8, KMS.swift:245-267) has the tests of
+// src/snd.c:250-274 and 293-309 in the same order.
+// Previous's readme.previous.txt:588 names Andreas Grabher, Simon Schubiger and Gilles Fétis as
+// its authors; src/snd.c names no individual author, so this credit is to the project.
+// This records where the code began; it has been rewritten since. Evidence and limits: MacXT's
+// Documentation/PREVIOUS_SOURCE_ATTRIBUTION_2026-12-29.md. Notices and references below still apply.
+//
 // The monitor's sound box: the speaker's switch, the low-pass filter and an attenuator for each
 // channel. The kernel sets them through output pins, or an attenuator byte at a time on a newer
 // monitor. CLEANROOM_SPEC.md, 3.6.

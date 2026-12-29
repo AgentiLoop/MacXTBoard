@@ -1,3 +1,11 @@
+// Origin credit: Previous NeXT Emulator (r1901, https://sourceforge.net/projects/previous/).
+// MacXT's first version (4f9cee8, KMS.swift:197-199) tested key events against the mask and the
+// reset and NMI words of src/kms.c:193-197.
+// Previous's readme.previous.txt:588 names Andreas Grabher, Simon Schubiger and Gilles Fétis as
+// its authors; src/kms.c names no individual author, so this credit is to the project.
+// This records where the code began; it has been rewritten since. Evidence and limits: MacXT's
+// Documentation/PREVIOUS_SOURCE_ATTRIBUTION_2026-12-29.md. Notices and references below still apply.
+//
 // The keyboard, mouse and sound interface of a NeXT board: the registers at $0200E000 through
 // which the board talks to the monitor's keyboard and mouse and to its sound box.
 //
