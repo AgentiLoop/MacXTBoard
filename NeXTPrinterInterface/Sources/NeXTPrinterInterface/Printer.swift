@@ -1,3 +1,11 @@
+// Historical source credit: MacXT's earlier printer-interface model followed
+// Previous NeXT Emulator's src/printer.c (r1901:149-155,195-263,670-734).
+// See MacXT 4f9cee8 Sources/MacXT/Printer.swift:50-108 and the replacement
+// recorded in MacXT commit 52d24e3. Credit Previous and its contributors;
+// its project authors are Andreas Grabher, Simon Schubiger and Gilles Fétis.
+// This records the earlier model's origin, not unchanged code in this replacement.
+// Previous's source notice is GPL-2.0-or-later; see this package's NOTICE.md.
+//
 // The printer interface of a NeXT board, at $0200F000, with no printer connected to it.
 // No manual for it is held. Each rule is written from NeXT's kernel (NeXTSTEP 3.3 /sdmach,
 // read with its own symbols): lpr_send, lpr_csr_and and lpr_csr_or, which are the monitor's
