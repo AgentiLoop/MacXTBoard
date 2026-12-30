@@ -1,3 +1,12 @@
+// Historical source credit: Previous NeXT Emulator and its contributors.
+// MacXT 4f9cee8 Sources/MacXT/Optical.swift:183-188,201-211,249-256 follows
+// Previous r1901 src/mo.c:833-845,910-927,982-998: buffer encoding and swap,
+// DMA-starvation handling, and restarting a write after a waiting buffer empties.
+// The replacement below uses a block store and explicit service requests; this
+// credits the historical controller, not unchanged current routines. OpticalECC
+// separately preserves the credit for Olivier Galibert's check-byte algorithm.
+// Previous's source notice is GPL-2.0-or-later; see this package's NOTICE.md.
+//
 // Manual: none held: no NeXT or Canon manual for the optical storage processor is held by the
 //   project. What is here is what the NeXTcube's ROM asks of the chip in its power-on test
 //   (NeXT's "System Test Error Codes", MO Drive ECC Tests, codes 81-86) and what the ROMs and
