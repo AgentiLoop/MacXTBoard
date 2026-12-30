@@ -1,3 +1,12 @@
+// Historical source credit: Previous NeXT Emulator and its contributors.
+// MacXT 4f9cee8 Sources/MacXT/DSPBoard.swift:174-204 uses Previous r1901
+// src/dsp/dsp.c:139-170's down-counting DMA sequence, including the non-turbo
+// unpacked trailing byte. The replacement below counts up and rejects that mode.
+// dsp.c's header credits the ARAnyM developer team and Thomas Huth's Hatari
+// adaptation; it does not identify an author for the NeXT-specific DMA routine.
+// This historical board credit does not establish the DSP56003 core's origin.
+// Previous's source notice is GPL-2.0-or-later; see this package's NOTICE.md.
+//
 // The board's side of its Motorola DSP56001: the host port at $02008000, the DSP's bits of
 // system control register 2, the switch of the DSP's own memory, DMA between main memory and
 // the host port, and the DSP's interrupt to the CPU.
