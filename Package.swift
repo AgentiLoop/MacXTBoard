@@ -25,7 +25,7 @@ let package = Package(
         .library(name: "NeXTstation", targets: ["NeXTstation"])
     ],
     dependencies: [
-        .package(url: "https://github.com/AgentiLoop/MacXTChips.git", revision: "21099a9b45dc5a4ec9c67c86e97510945cb0aa22"),
+        .package(url: "https://github.com/AgentiLoop/MacXTChips.git", revision: "310a54cb5dced4cb7f7de6b69283eeab58f90305"),
         .package(url: "https://github.com/AgentiLoop/MacXTHost.git", revision: "aee4784fbf0fb442227c51620e9cae426d3909d9"),
         .package(url: "https://github.com/AgentiLoop/DSP56003.git", revision: "e776890731a879db1e28f320094aa3ab4d2de7e0")
     ],
